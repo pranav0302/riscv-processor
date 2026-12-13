@@ -13,9 +13,31 @@ module alu(
             4'b0010:result=a&b;
             4'b0011:result=a|b;
             4'b0100:result=a^b;
+        
 
             4'b0101:
                 result=($signed(a)<$signed(b))? 32'd1:32'd0;
+            
+            4'b0110: begin
+                result = (a < b) ? 32'd1 : 32'd0;
+            end
+
+            // Shift Left Logical
+            4'b0111: begin
+                result = a << b[4:0];
+            end
+
+            // Shift Right Logical
+            4'b1000: begin
+                result = a >> b[4:0];
+            end
+
+            // Shift Right Arithmetic
+            4'b1001: begin
+                result = $signed(a) >>> b[4:0];
+            end
+
+
 
             default:result=32'b0;
 
