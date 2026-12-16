@@ -84,7 +84,7 @@ module alu_decoder (
             end
 
 
-            // Branch comparison (currently BEQ)
+           
 
             // Branch instruction validation
             ALU_SUB_CATEGORY: begin
@@ -93,24 +93,45 @@ module alu_decoder (
 
                     case (funct3)
 
-                        3'b000: valid = 1'b1; // BEQ
-                        3'b001: valid = 1'b1; // BNE
-                        3'b100: valid = 1'b1; // BLT
-                        3'b101: valid = 1'b1; // BGE
-                        3'b110: valid = 1'b1; // BLTU
-                        3'b111: valid = 1'b1; // BGEU
+                        3'b000: begin // BEQ
+                            valid = 1'b1;
+                            alu_control = SUB;
+                        end
 
-                        default: valid = 1'b0;
+                        3'b001: begin // BNE
+                            valid = 1'b1;
+                            alu_control = SUB;
+                        end
+
+                        3'b100: begin // BLT
+                            valid = 1'b1;
+                            alu_control = SLT;
+                        end
+
+                        3'b101: begin // BGE
+                            valid = 1'b1;
+                            alu_control = SLT;
+                        end
+
+                        3'b110: begin // BLTU
+                            valid = 1'b1;
+                            alu_control = SLTU;
+                        end
+
+                        3'b111: begin // BGEU
+                            valid = 1'b1;
+                            alu_control = SLTU;
+                        end
+
+                        default: begin
+                            valid = 1'b0;
+                            alu_control = ADD;
+                        end
 
                     endcase
-
-                    // ALU result is not used for branch decisions.
-                    alu_control = ADD;
-
                 end
 
             end
-
 
             // R-type and I-type arithmetic/logical instructions
             ALU_DECODE: begin
