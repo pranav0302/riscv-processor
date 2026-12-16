@@ -18,8 +18,11 @@ module immediate_gen(
             //U-Type
             3'b011:imm_out={instr[31:12],12'b0};
 
-            //J-Type
+            //JAL-Type
             3'b100:imm_out={{11{instr[31]}},instr[31],instr[19:12],instr[20],instr[30:21],1'b0};
+
+            //JALR-Type
+            3'b101:imm_out={{20{instr[31]}},instr[31:20]};
 
             default:imm_out=32'b0;
 
