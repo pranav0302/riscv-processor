@@ -1,10 +1,10 @@
 module pc_selection(
-    input logic [31:0] pc;
-    input logic [31:0] imm_out;
-    input logic [31:0] rs1_data;
-    input logic branch;
-    input logic branch_condition;
-    input logic jump;
+    input logic [31:0] pc,
+    input logic [31:0] imm_out,
+    input logic [31:0] rs1_data,
+    input logic branch,
+    input logic branch_condition,
+    input logic jump,
     input logic jalr,
 
     output logic [31:0] next_pc
