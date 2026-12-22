@@ -9,22 +9,35 @@ module riscv_top_tb;
     );
 
     initial clk = 0;
-    always #5 clk = ~clk;
+
+    always #5 begin
+        clk = ~clk;
+        $display("[%0t] CLOCK = %b", $time, clk);
+    end
 
     initial begin
+        $display("[%0t] TESTBENCH STARTED", $time);
+
         $dumpfile("riscv_top.vcd");
         $dumpvars(0, riscv_top_tb);
 
-        // Apply reset
+        $display("[%0t] Waveform dumping started", $time);
+
         reset = 1;
+        $display("[%0t] Reset asserted", $time);
+
         repeat(2) @(posedge clk);
 
-        // Release reset
+        $display("[%0t] Reset cycles completed", $time);
+
         @(negedge clk);
         reset = 0;
 
-        // Check first instruction
+        $display("[%0t] Reset released", $time);
+
         #1;
+        $display("[%0t] PC = %h, INSTR = %h", $time, dut.pc, dut.instr);
+
         if (dut.instr !== 32'h003082B3)
             $error("Instruction 1 mismatch");
         

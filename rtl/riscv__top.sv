@@ -53,6 +53,11 @@ module riscv_top(
     
     logic [31:0] imm_out;
 
+
+    logic [6:0] opcode;
+    logic [2:0] funct3;
+    logic [6:0] funct7;
+
     assign opcode = instr[6:0];
     assign rd     = instr[11:7];
     assign funct3 = instr[14:12];
@@ -91,6 +96,37 @@ module riscv_top(
         .imm_src(imm_src),
         .imm_out(imm_out)
     );
+
+    //===========================
+    //EXECUTION STAGE
+    //===========================
+
+    logic [3:0] alu_control;
+    logic [31:0] alu_operand_b;
+    logic [31:0] alu_result;
+    logic alu_zero;
+    logic alu_valid;
+
+    assign alu_operand_b = alu_src ? imm_out : rs2_data;
+
+
+    alu_decoder ALU_DEC (
+        .alu_op(alu_op),
+        .opcode(opcode),
+        .funct3(funct3),
+        .funct7(funct7),
+        .alu_control(alu_control),
+        .valid(alu_valid)
+    );
+
+    alu ALU (
+        .a(rs1_data),
+        .b(alu_operand_b),
+        .alu_control(alu_control),
+        .alu_result(alu_result),
+        .zero(alu_zero)
+    );    
+
 
 
 endmodule

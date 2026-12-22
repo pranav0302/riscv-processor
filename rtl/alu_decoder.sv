@@ -33,7 +33,7 @@ module alu_decoder (
     localparam SRL  = 4'b1000;
     localparam SRA  = 4'b1001;
 
-    always_comb begin
+    always @(*)begin
 
         // Safe defaults
         alu_control = ADD;

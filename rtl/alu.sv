@@ -6,7 +6,7 @@ module alu(
     output logic [31:0] alu_result,
     output logic zero
 );
-    always_comb begin
+    always @(*)begin
         case(alu_control)
             4'b0000: alu_result=a+b;
             4'b0001: alu_result=a-b;
