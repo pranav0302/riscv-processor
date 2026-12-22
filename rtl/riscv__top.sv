@@ -71,6 +71,7 @@ module riscv_top(
         .imm_src(imm_src),
         .alu_src(alu_src),
         .mem_write(mem_write),
+        .mem_read(mem_read),
         .result_src(result_src),
         .branch(branch),
         .jump(jump),
@@ -125,8 +126,34 @@ module riscv_top(
         .alu_control(alu_control),
         .alu_result(alu_result),
         .zero(alu_zero)
-    );    
+    );
+
+    //================
+    //MEMORY STAGE
+    //================
+
+    logic mem_read;
+    logic [31:0] mem_data;
+    logic mem_valid;
+
+    logic effective_mem_read;
+    logic effective_mem_write;
 
 
+    assign effective_mem_read = 1'b0;
+
+    assign effective_mem_write = mem_write && control_valid && alu_valid;
+
+
+    data_memory DMEM (
+        .clk(clk),
+        .addr(alu_result),
+        .write_data(rs2_data),
+        .mem_read(effective_mem_read),
+        .mem_write(effective_mem_write),
+        .funct3(funct3),
+        .read_data(mem_data),
+        .valid(mem_valid)
+    );
 
 endmodule

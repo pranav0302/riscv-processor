@@ -23,7 +23,7 @@ module data_memory #(
     assign word_index=addr[31:2];
 
 
-    always_comb begin
+    always @(*) begin
 
         valid = 1'b0;
 

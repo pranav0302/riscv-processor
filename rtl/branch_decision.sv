@@ -8,7 +8,7 @@ module branch_decision(
     output logic valid
 );
 
-    always_comb begin
+    always @(*)  begin
 
         branch_condition = 1'b0;
         valid = 1'b0;

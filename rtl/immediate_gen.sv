@@ -4,7 +4,7 @@ module immediate_gen(
     
     output logic [31:0] imm_out
 );
-    always_comb begin
+    always @(*) begin
         case(imm_src)
             //I-Type
             3'b000:imm_out={{20{instr[31]}}, instr[31:20]};

@@ -5,6 +5,7 @@ module control_unit(
     output logic [2:0] imm_src,
     output logic alu_src,
     output logic mem_write,
+    output logic mem_read,
     output logic [1:0] result_src,
     output logic branch,
     output logic jump,
@@ -31,12 +32,13 @@ module control_unit(
     localparam IMM_JAL = 3'b100;
     localparam IMM_JALR = 3'b101;
 
-    always_comb begin
+    always @(*) begin
 
         reg_write=1'b0;
         imm_src=IMM_I;
         alu_src=1'b0;
         mem_write=1'b0;
+        mem_read=1'b0;
         result_src=2'b00;
         branch=1'b0;
         jump=1'b0;
@@ -68,6 +70,7 @@ module control_unit(
                 reg_write=1'b1;
                 imm_src=IMM_I;
                 alu_src=1'b1;
+                mem_read=1'b1;
                 result_src=2'b01;
                 alu_op=ALU_ADD;
                 valid=1'b1;

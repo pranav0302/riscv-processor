@@ -15,6 +15,26 @@ module riscv_top_tb;
         $display("[%0t] CLOCK = %b", $time, clk);
     end
 
+    task init_reg(
+        input logic [4:0] addr,
+        input logic [31:0] value
+    );
+    begin
+        @(negedge clk);
+
+        force dut.RF.rd = addr;
+        force dut.RF.write_data = value;
+        force dut.RF.reg_write = 1'b1;
+
+        @(posedge clk);
+        #1;
+
+        release dut.RF.rd;
+        release dut.RF.write_data;
+        release dut.RF.reg_write;
+    end
+    endtask
+
     initial begin
         $display("[%0t] TESTBENCH STARTED", $time);
 
@@ -29,6 +49,10 @@ module riscv_top_tb;
         repeat(2) @(posedge clk);
 
         $display("[%0t] Reset cycles completed", $time);
+
+                // Initialize registers
+        init_reg(5'd1, 32'h00000100);
+        init_reg(5'd2, 32'h12345678);
 
         @(negedge clk);
         reset = 0;
@@ -70,6 +94,19 @@ module riscv_top_tb;
 
         if (dut.imm_out !== 32'd10)
             $error("Incorrect immediate");
+
+        $display("[%0t] About to execute SW", $time);
+
+        // Reach fourth instruction: SW
+        @(posedge clk);
+        #1;
+        $display("PC=%h INSTR=%h", dut.pc, dut.instr);
+
+        $display("about to execute LW");
+        // Reach fifth instruction: LW
+        @(posedge clk);
+        #1;
+        $display("PC=%h INSTR=%h", dut.pc, dut.instr);
 
         $display("FETCH TEST PASSED!");
         $finish;
