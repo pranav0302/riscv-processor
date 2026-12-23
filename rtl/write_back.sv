@@ -8,7 +8,7 @@ module write_back(
     output logic valid
 );
 
-    always_comb begin
+    always @(*) begin
         writeback_data=32'b0;
         valid=1'b0;
         case(result_src)

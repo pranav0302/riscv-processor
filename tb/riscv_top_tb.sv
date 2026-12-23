@@ -103,10 +103,30 @@ module riscv_top_tb;
         $display("PC=%h INSTR=%h", dut.pc, dut.instr);
 
         $display("about to execute LW");
+
+
+
+
         // Reach fifth instruction: LW
         @(posedge clk);
         #1;
         $display("PC=%h INSTR=%h", dut.pc, dut.instr);
+
+        $display("INSTR          = %h", dut.instr);
+        $display("mem_read       = %b", dut.mem_read);
+        $display("mem_valid      = %b", dut.mem_valid);
+        $display("mem_data       = %h", dut.mem_data);
+        $display("result_src     = %b", dut.result_src);
+        $display("writeback_data = %h", dut.writeback_data);
+        $display("writeback_valid= %b", dut.writeback_valid);
+        $display("reg_write      = %b", dut.effective_reg_write);
+        $display("rd             = %d", dut.rd);
+
+        @(posedge clk);
+        #1;
+
+        if (dut.RF.registers[3] == 32'h12345678)
+            $display("LW write-back passed!");
 
         $display("FETCH TEST PASSED!");
         $finish;

@@ -65,6 +65,16 @@ module riscv_top(
     assign rs2    = instr[24:20];
     assign funct7 = instr[31:25];
 
+    logic [31:0] writeback_data;
+    logic mem_read;
+
+    logic writeback_valid;
+
+    logic effective_reg_write;
+
+    assign effective_reg_write=reg_write && control_valid && alu_valid && writeback_valid && (!mem_read || mem_valid);
+
+
     control_unit CU (
         .instr(instr),
         .reg_write(reg_write),
@@ -85,9 +95,9 @@ module riscv_top(
         .clk(clk),
         .rs1(rs1),
         .rs2(rs2),
-        .rd(5'd0),
-        .write_data(32'd0),
-        .reg_write(1'b0),
+        .rd(rd),
+        .write_data(writeback_data),
+        .reg_write(effective_reg_write),
         .rs1_data(rs1_data),
         .rs2_data(rs2_data)
     );
@@ -132,7 +142,7 @@ module riscv_top(
     //MEMORY STAGE
     //================
 
-    logic mem_read;
+
     logic [31:0] mem_data;
     logic mem_valid;
 
@@ -140,7 +150,7 @@ module riscv_top(
     logic effective_mem_write;
 
 
-    assign effective_mem_read = 1'b0;
+    assign effective_mem_read = mem_read && control_valid && alu_valid;
 
     assign effective_mem_write = mem_write && control_valid && alu_valid;
 
@@ -155,5 +165,17 @@ module riscv_top(
         .read_data(mem_data),
         .valid(mem_valid)
     );
+
+    //write back mux
+  
+    write_back WB(
+        .result_src(result_src),
+        .alu_result(alu_result),
+        .mem_data(mem_data),
+        .pc_plus4(next_pc),
+        .writeback_data(writeback_data),
+        .valid(writeback_valid)
+    );
+    
 
 endmodule
