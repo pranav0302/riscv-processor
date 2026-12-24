@@ -10,7 +10,12 @@ module riscv_top(
     logic [31:0] instr;
     logic instr_valid;
 
-    assign next_pc=pc+32'd4;
+    logic [31:0] pc_plus4;
+    logic branch_condition;
+    logic branch_valid;
+
+    assign pc_plus4=pc+32'd4;
+
 
     // Program Counter
     program_counter PC (
@@ -72,7 +77,7 @@ module riscv_top(
 
     logic effective_reg_write;
 
-    assign effective_reg_write=reg_write && control_valid && alu_valid && writeback_valid && (!mem_read || mem_valid);
+    assign effective_reg_write=instr_valid && reg_write && control_valid && alu_valid && writeback_valid && (!mem_read || mem_valid);
 
 
     control_unit CU (
@@ -150,9 +155,9 @@ module riscv_top(
     logic effective_mem_write;
 
 
-    assign effective_mem_read = mem_read && control_valid && alu_valid;
+    assign effective_mem_read = instr_valid && mem_read && control_valid && alu_valid;
 
-    assign effective_mem_write = mem_write && control_valid && alu_valid;
+    assign effective_mem_write = instr_valid && mem_write && control_valid && alu_valid;
 
 
     data_memory DMEM (
@@ -172,10 +177,31 @@ module riscv_top(
         .result_src(result_src),
         .alu_result(alu_result),
         .mem_data(mem_data),
-        .pc_plus4(next_pc),
+        .pc_plus4(pc_plus4),
         .writeback_data(writeback_data),
         .valid(writeback_valid)
     );
     
+
+    //pc selection
+
+    branch_decision BR_DEC(
+        .funct3(funct3),
+        .alu_result(alu_result),
+        .zero(alu_zero),
+        .branch_condition(branch_condition),
+        .valid(branch_valid)
+    );
+
+    pc_selection PC_SEL (
+        .pc(pc),
+        .rs1_data(rs1_data),
+        .imm_out(imm_out),
+        .jalr(jalr),
+        .jump(jump),
+        .branch(branch && branch_valid && control_valid && instr_valid),
+        .branch_condition(branch_condition),
+        .next_pc(next_pc)
+    );    
 
 endmodule
