@@ -56,14 +56,14 @@ module riscv_top_tb;
 
         $display("[%0t] Reset released", $time);
 
-        repeat(4) @(posedge clk);
+        repeat(6) @(posedge clk);
         #1;
 
         $display("x1 = %h", dut.RF.registers[1]);
         $display("x2 = %h", dut.RF.registers[2]);
         $display("x3 = %h", dut.RF.registers[3]);
         $display("x4 = %h", dut.RF.registers[4]);
-
+        $display("x5 = %h", dut.RF.registers[5]);
 
         $display("SELF-CONTAINED PROGRAM PASSED!");
         $finish;

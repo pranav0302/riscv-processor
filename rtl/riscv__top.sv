@@ -14,8 +14,7 @@ module riscv_top(
     logic branch_condition;
     logic branch_valid;
 
-    assign pc_plus4=pc+32'd4;
-
+    
 
     // Program Counter
     program_counter PC (
@@ -24,6 +23,8 @@ module riscv_top(
         .next_pc(next_pc),
         .pc(pc)
     );
+
+    assign pc_plus4=pc+32'd4;
 
     // Instruction Memory
     instruction_memory IMEM (
@@ -77,7 +78,7 @@ module riscv_top(
 
     logic effective_reg_write;
 
-    assign effective_reg_write=instr_valid && reg_write && control_valid && alu_valid && writeback_valid && (!mem_read || mem_valid);
+    assign effective_reg_write=instr_valid && reg_write && control_valid && writeback_valid && (!mem_read || mem_valid);
 
 
     control_unit CU (

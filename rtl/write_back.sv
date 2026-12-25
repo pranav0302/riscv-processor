@@ -24,6 +24,7 @@ module write_back(
 
             2'b10:begin
                 writeback_data=pc_plus4;
+                valid=1'b1;
             end
       
         endcase

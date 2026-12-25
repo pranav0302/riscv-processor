@@ -11,7 +11,7 @@ module pc_selection(
 
 );
 
-    always_comb begin
+    always @(*) begin
         if(jalr)begin
             next_pc=(rs1_data+imm_out)&32'hFFFFFFFE;
         end else if(jump) begin
